@@ -3,157 +3,585 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover businesses, services, jobs and local offers across Kenya with Anika Soko.">
+  <meta name="description" content="Discover products, services, jobs, property and events across Kenya. Advertise and grow your business with Anika Soko.">
+  <meta name="theme-color" content="#123b32">
   <title>ANIKA SOKO | Find it. Buy it. Grow it.</title>
   <style>
+    :root {
+      --green: #123b32;
+      --green-2: #176b50;
+      --mint: #e8f4ee;
+      --gold: #e6a52e;
+      --ink: #202b36;
+      --muted: #5b6b64;
+      --paper: #f5f7fa;
+      --white: #fff;
+      --line: #e1e7e3;
+      --shadow: 0 12px 30px rgba(18, 59, 50, .08);
+    }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      color: #202b36;
-      background: #f5f7fa;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
     }
-    header {
-      background: #123b32;
-      color: white;
-      padding: 22px 6%;
+    a { color: inherit; }
+    .wrap { width: min(1120px, 88%); margin: 0 auto; }
+    header { background: var(--green); color: var(--white); }
+    .header-inner { padding: 20px 0 16px; }
+    .brand { font-size: 28px; font-weight: 800; letter-spacing: .4px; }
+    .tagline { color: #d7eee5; margin-top: 2px; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 16px; align-items: center; }
+    nav a { color: white; text-decoration: none; font-weight: 600; }
+    nav a:hover { color: #ffd98b; }
+    .nav-cta { background: var(--gold); color: #172b23; padding: 9px 14px; border-radius: 8px; }
+    .hero { background: var(--mint); padding: 64px 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 36px; align-items: center; }
+    .eyebrow { color: var(--green-2); font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; font-size: 13px; }
+    h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.08; margin: 10px 0 18px; }
+    .hero p { max-width: 650px; font-size: 18px; color: #3f5149; }
+    .hero-panel { background: white; padding: 26px; border-radius: 18px; box-shadow: var(--shadow); }
+    .hero-panel h2 { margin: 0 0 8px; font-size: 21px; }
+    .hero-panel p { font-size: 15px; margin: 0 0 16px; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .btn { display: inline-block; border: 0; border-radius: 9px; padding: 13px 18px; background: var(--gold); color: #172b23; text-decoration: none; font-weight: 800; cursor: pointer; }
+    .btn.secondary { background: var(--green); color: white; }
+    .section { padding: 54px 0; }
+    .section.alt { background: white; }
+    .section-heading { max-width: 720px; margin-bottom: 25px; }
+    .section-heading h2 { font-size: clamp(26px, 4vw, 36px); line-height: 1.2; margin: 0 0 10px; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: 0 4px 14px rgba(0,0,0,.025); }
+    .card h3 { margin: 8px 0 6px; }
+    .card p { color: var(--muted); margin: 0; }
+    .icon { font-size: 30px; }
+    .service-card { border-top: 4px solid var(--gold); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .feature-box { background: var(--green); color: white; border-radius: 16px; padding: 28px; }
+    .feature-box p { color: #d7eee5; }
+    .feature-box .btn { margin-top: 10px; }
+    .steps { counter-reset: step; }
+    .step { position: relative; padding-left: 54px; }
+    .step:before {
+      counter-increment: step; content: counter(step);
+      position: absolute; left: 0; top: 0; width: 38px; height: 38px;
+      display: grid; place-items: center; border-radius: 50%;
+      background: var(--mint); color: var(--green); font-weight: 800;
     }
-    .brand { font-size: 27px; font-weight: bold; }
-    .tagline { margin-top: 6px; color: #d7eee5; }
-    nav { margin-top: 18px; display: flex; gap: 18px; flex-wrap: wrap; }
-    nav a { color: white; text-decoration: none; }
-    .hero {
-      padding: 48px 6%;
-      background: #e1f1e9;
-    }
-    .hero h1 { font-size: clamp(30px, 6vw, 48px); margin: 0 0 14px; }
-    .hero p { line-height: 1.6; max-width: 600px; }
-    .search {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      margin-top: 24px; max-width: 650px;
-    }
-    input, select, button {
-      padding: 13px; border-radius: 7px; font-size: 16px;
-    }
-    input, select { border: 1px solid #cbd5d1; background: white; }
-    .search input { flex: 1; min-width: 180px; }
-    button {
-      border: 0; background: #e6a52e; color: #172b23;
-      font-weight: bold; cursor: pointer;
-    }
-    .section { padding: 32px 6%; }
-    .section h2 { margin-top: 0; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 15px;
-    }
-    .card {
-      background: white; padding: 20px; border-radius: 12px;
-      border: 1px solid #e1e7e3;
-    }
-    .card h3 { margin: 10px 0; }
-    .card p { line-height: 1.5; color: #53635b; }
-    .icon { font-size: 29px; }
-    .post {
-      margin: 0 6% 35px; padding: 25px;
-      background: white; border-radius: 12px;
-    }
-    .post a { color: #176b50; font-weight: bold; }
-    footer {
-      background: #123b32; color: white; padding: 25px 6%;
-      line-height: 1.8;
-    }
+    .notice { background: #fff7e6; border: 1px solid #f2d79d; padding: 16px 18px; border-radius: 12px; color: #59451d; }
+    .contact-card { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    label { display: block; font-weight: 700; margin: 12px 0 5px; }
+    input, select, textarea { width: 100%; padding: 12px 13px; border: 1px solid #cbd5d1; border-radius: 8px; font: inherit; background: white; }
+    textarea { min-height: 110px; resize: vertical; }
+    footer { background: var(--green); color: white; padding: 30px 0; }
     footer a { color: #d7eee5; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
+    .small { font-size: 13px; color: #d7eee5; }
+    @media (max-width: 720px) {
+      .hero { padding: 44px 0; }
+      .hero-grid, .split { grid-template-columns: 1fr; }
+      nav { gap: 12px 16px; }
+      .section { padding: 42px 0; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">ANIKA SOKO</div>
-    <div class="tagline">Find it. Buy it. Grow it.</div>
-    <nav>
-      <a href="#categories">Categories</a>
-      <a href="#how">How it works</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="wrap header-inner">
+      <div class="brand">ANIKA SOKO</div>
+      <div class="tagline">Find it. Buy it. Grow it.</div>
+      <nav aria-label="Main navigation">
+        <a href="#categories">Marketplace</a>
+        <a href="#marketing">Digital Marketing</a>
+        <a href="#how">How it works</a>
+        <a href="#advertise">Advertise with us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <main>
     <section class="hero">
-      <h1>Your marketplace. Your opportunity.</h1>
-      <p>
-        Discover businesses, services, jobs and local offers
-        from across Kenya. Find what you need and help businesses grow.
-      </p>
-      <form class="search" action="#categories" method="get">
-        <input type="search" name="q" placeholder="What are you looking for?">
-        <button type="submit">Explore Soko</button>
-      </form>
-    </section>
-
-    <section class="section" id="categories">
-      <h2>Explore the marketplace</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="icon">🛍️</div>
-          <h3>Products</h3>
-          <p>Discover products offered by local sellers.</p>
-        </article>
-        <article class="card">
-          <div class="icon">🧰</div>
-          <h3>Services</h3>
-          <p>Find skilled professionals and service providers.</p>
-        </article>
-        <article class="card">
-          <div class="icon">💼</div>
-          <h3>Jobs</h3>
-          <p>Explore local work and opportunities.</p>
-        </article>
-        <article class="card">
-          <div class="icon">🏠</div>
-          <h3>Property</h3>
-          <p>Browse property and accommodation listings.</p>
-        </article>
-        <article class="card">
-          <div class="icon">📣</div>
-          <h3>Business Ads</h3>
-          <p>Help customers discover your business.</p>
-        </article>
-        <article class="card">
-          <div class="icon">🎉</div>
-          <h3>Events</h3>
-          <p>Discover events and community activities.</p>
-        </article>
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">A Kenyan marketplace and marketing partner</div>
+          <h1>Your marketplace.<br>Your opportunity.</h1>
+          <p>Discover businesses, products, services, jobs, property and local events from across Kenya. If you run a business, Anika Soko can help more people discover what you offer.</p>
+          <div class="button-row">
+            <a class="btn" href="#categories">Explore the marketplace</a>
+            <a class="btn secondary" href="#marketing">Grow your business</a>
+          </div>
+        </div>
+        <aside class="hero-panel">
+          <h2>Have something to promote?</h2>
+          <p>Submit your business or advertisement for review. Every advertisement is checked by the Anika Soko administrator before it is published.</p>
+          <a class="btn" href="#advertise">Submit an advertisement</a>
+        </aside>
       </div>
     </section>
 
-    <section class="post" id="how">
-      <h2>Grow your business with Anika Soko</h2>
-      <p>Reach more people by advertising your products or services.</p>
-      <p><strong>Coming next:</strong> listing submissions, seller contacts,
-      location filters and advertising options.</p>
-      <a href="#learn-more">Learn more</a>
-      
+    <section class="section" id="categories">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>Explore the marketplace</h2>
+          <p>Browse opportunities and discover what local businesses and individuals across Kenya have to offer.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="icon">🛍️</div><h3>Products</h3><p>Discover products offered by local sellers.</p></article>
+          <article class="card"><div class="icon">🧰</div><h3>Services</h3><p>Find skilled professionals and service providers.</p></article>
+          <article class="card"><div class="icon">💼</div><h3>Jobs</h3><p>Explore local work and opportunities.</p></article>
+          <article class="card"><div class="icon">🏠</div><h3>Property</h3><p>Browse property and accommodation listings.</p></article>
+          <article class="card"><div class="icon">📣</div><h3>Business Ads</h3><p>Help customers discover your business.</p></article>
+          <article class="card"><div class="icon">🎉</div><h3>Events</h3><p>Discover events and community activities.</p></article>
+        </div>
+      </div>
     </section>
-  <section class="section" id="learn-more">
-  <h2>How Anika Soko Works</h2>
-  <h3>For Customers</h3>
-  <p>Discover products, services, jobs, property and events from businesses and individuals across Kenya. Browse the marketplace and find what you need.</p>
-  <h3>For Businesses and Advertisers</h3>
-  <p>Promote your products and services on Anika Soko. Reach potential customers, increase visibility and grow your business.</p>
-  <h3>Our Goal</h3>
-  <p>To connect people, businesses and opportunities across Kenya through one simple marketplace.</p>
-  </section>
+
+    <section class="section alt" id="marketing">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">Anika Soko Digital Marketing</div>
+          <h2>Make your business easier to discover</h2>
+          <p>Practical promotional support for businesses that want to build visibility and reach more customers online.</p>
+        </div>
+        <div class="grid">
+          <article class="card service-card"><div class="icon">📱</div><h3>Social media promotion</h3><p>Plan and prepare content for platforms such as Facebook and Instagram.</p></article>
+          <article class="card service-card"><div class="icon">🎨</div><h3>Promotional designs</h3><p>Create digital posters, promotional graphics and campaign messages.</p></article>
+          <article class="card service-card"><div class="icon">🚀</div><h3>Digital ad campaigns</h3><p>Plan online advertising campaigns around your business goals and budget.</p></article>
+          <article class="card service-card"><div class="icon">📍</div><h3>Business visibility</h3><p>Promote your products and services through relevant Anika Soko listings.</p></article>
+        </div>
+        <div class="button-row">
+          <a class="btn secondary" href="#agency-enquiry">Enquire about marketing services</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>How Anika Soko works</h2>
+          <p>One platform connecting customers, businesses and opportunities.</p>
+        </div>
+        <div class="split">
+          <div class="card">
+            <h3>For customers</h3>
+            <p>Discover products, services, jobs, property and events from businesses and individuals across Kenya. Contact the advertiser directly to ask questions or make enquiries.</p>
+          </div>
+          <div class="card">
+            <h3>For businesses and advertisers</h3>
+            <p>Tell us what you want to promote. Submit your details for review, then we will contact you about publication and any applicable advertising options.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="advertise">
+      <div class="wrap split">
+        <div class="feature-box">
+          <div class="eyebrow" style="color:#ffd98b">Advertise with us</div>
+          <h2>Put your business in front of more people.</h2>
+          <p>Send us your business name, what you offer and your contact details. Our team will review your submission and get back to you.</p>
+          <p><strong>Publication policy:</strong> submitting an advertisement does not publish it automatically. Anika Soko approval is required first.</p>
+        </div>
+        <div class="contact-card">
+          <h3>Advertisement enquiry</h3>
+          <form id="advertForm">
+            <label for="business">Business or advertiser name</label>
+            <input id="business" name="business" required>
+            <label for="category">What are you advertising?</label>
+            <select id="category" name="category" required>
+              <option value="">Choose a category</option>
+              <option>Products</option><option>Services</option><option>Jobs</option>
+              <option>Property</option><option>Business advertisement</option><option>Events</option>
+            </select>
+            <label for="phone">Your phone number</label>
+            <input id="phone" name="phone" type="tel" required>
+            <label for="details">Describe your advertisement</label>
+            <textarea id="details" name="details" required></textarea>
+            <button class="btn" type="submit">Send for review</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="agency-enquiry">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>Let's discuss your marketing goals</h2>
+          <p>Tell us what kind of support your business needs. We will contact you to discuss suitable services and pricing.</p>
+        </div>
+        <div class="contact-card">
+          <form id="agencyForm">
+            <label for="clientName">Your name or business name</label>
+            <input id="clientName" required>
+            <label for="service">Service you are interested in</label>
+            <select id="service" required>
+              <option value="">Choose a service</option>
+              <option>Social media promotion</option>
+              <option>Promotional designs</option>
+              <option>Digital advertising campaigns</option>
+              <option>Business visibility on Anika Soko</option>
+              <option>Not sure yet – I need advice</option>
+            </select>
+            <label for="goal">What would you like help with?</label>
+            <textarea id="goal" required></textarea>
+            <button class="btn" type="submit">Send marketing enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>Our commitment</h2>
+          <p>To connect people, businesses and opportunities across Kenya through one simple marketplace, while helping businesses communicate their value online.</p>
+        </div>
+        <div class="notice"><strong>Administrator review:</strong> all advertisements submitted through this page are sent to Anika Soko for manual review. They are not automatically displayed on the public website.</div>
+      </div>
+    </section>
   </main>
 
   <footer id="contact">
-    <strong>ANIKA SOKO</strong><br>
-    Find it. Buy it. Grow it.<br>
-    A marketplace concept for Kenya.<br>
-    
-Phone: <a href="tel:+254701131390">0701 131 390</a><br>
-WhatsApp: <a href="https://wa.me/254701131390" target="_blank" rel="noopener">Chat with us</a><br>
-    
+    <div class="wrap footer-inner">
+      <div>
+        <strong>ANIKA SOKO</strong><br>
+        Find it. Buy it. Grow it.<br>
+        A marketplace and digital marketing partner for Kenya.
+      </div>
+      <div>
+        Phone: <a href="tel:+254701131390">0701 131 390</a><br>
+        WhatsApp: <a href="https://wa.me/254701131390" target="_blank" rel="noopener">Chat with us</a><br>
+        <span class="small">Serving businesses and customers across Kenya.</span>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    const whatsappNumber = "254701131390";
+
+    document.getElementById("advertForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const message = [
+        "ANIKA SOKO - ADVERTISEMENT SUBMISSION",
+        "Business/advertiser: " + document.getElementById("business").value,
+        "Category: " + document.getElementById("category").value,
+        "Phone: " + document.getElementById("phone").value,
+        "Advertisement details: " + document.getElementById("details").value,
+        "",
+        "Please review this submission. I understand it is not published until approved."
+      ].join("\n");
+      window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message), "_blank");
+    });
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover products, services, jobs, property and events across Kenya. Advertise and grow your business with Anika Soko.">
+  <meta name="theme-color" content="#123b32">
+  <title>ANIKA SOKO | Find it. Buy it. Grow it.</title>
+  <style>
+    :root {
+      --green: #123b32;
+      --green-2: #176b50;
+      --mint: #e8f4ee;
+      --gold: #e6a52e;
+      --ink: #202b36;
+      --muted: #5b6b64;
+      --paper: #f5f7fa;
+      --white: #fff;
+      --line: #e1e7e3;
+      --shadow: 0 12px 30px rgba(18, 59, 50, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, 88%); margin: 0 auto; }
+    header { background: var(--green); color: var(--white); }
+    .header-inner { padding: 20px 0 16px; }
+    .brand { font-size: 28px; font-weight: 800; letter-spacing: .4px; }
+    .tagline { color: #d7eee5; margin-top: 2px; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 16px; align-items: center; }
+    nav a { color: white; text-decoration: none; font-weight: 600; }
+    nav a:hover { color: #ffd98b; }
+    .nav-cta { background: var(--gold); color: #172b23; padding: 9px 14px; border-radius: 8px; }
+    .hero { background: var(--mint); padding: 64px 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 36px; align-items: center; }
+    .eyebrow { color: var(--green-2); font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; font-size: 13px; }
+    h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.08; margin: 10px 0 18px; }
+    .hero p { max-width: 650px; font-size: 18px; color: #3f5149; }
+    .hero-panel { background: white; padding: 26px; border-radius: 18px; box-shadow: var(--shadow); }
+    .hero-panel h2 { margin: 0 0 8px; font-size: 21px; }
+    .hero-panel p { font-size: 15px; margin: 0 0 16px; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .btn { display: inline-block; border: 0; border-radius: 9px; padding: 13px 18px; background: var(--gold); color: #172b23; text-decoration: none; font-weight: 800; cursor: pointer; }
+    .btn.secondary { background: var(--green); color: white; }
+    .section { padding: 54px 0; }
+    .section.alt { background: white; }
+    .section-heading { max-width: 720px; margin-bottom: 25px; }
+    .section-heading h2 { font-size: clamp(26px, 4vw, 36px); line-height: 1.2; margin: 0 0 10px; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: 0 4px 14px rgba(0,0,0,.025); }
+    .card h3 { margin: 8px 0 6px; }
+    .card p { color: var(--muted); margin: 0; }
+    .icon { font-size: 30px; }
+    .service-card { border-top: 4px solid var(--gold); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .feature-box { background: var(--green); color: white; border-radius: 16px; padding: 28px; }
+    .feature-box p { color: #d7eee5; }
+    .feature-box .btn { margin-top: 10px; }
+    .steps { counter-reset: step; }
+    .step { position: relative; padding-left: 54px; }
+    .step:before {
+      counter-increment: step; content: counter(step);
+      position: absolute; left: 0; top: 0; width: 38px; height: 38px;
+      display: grid; place-items: center; border-radius: 50%;
+      background: var(--mint); color: var(--green); font-weight: 800;
+    }
+    .notice { background: #fff7e6; border: 1px solid #f2d79d; padding: 16px 18px; border-radius: 12px; color: #59451d; }
+    .contact-card { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    label { display: block; font-weight: 700; margin: 12px 0 5px; }
+    input, select, textarea { width: 100%; padding: 12px 13px; border: 1px solid #cbd5d1; border-radius: 8px; font: inherit; background: white; }
+    textarea { min-height: 110px; resize: vertical; }
+    footer { background: var(--green); color: white; padding: 30px 0; }
+    footer a { color: #d7eee5; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
+    .small { font-size: 13px; color: #d7eee5; }
+    @media (max-width: 720px) {
+      .hero { padding: 44px 0; }
+      .hero-grid, .split { grid-template-columns: 1fr; }
+      nav { gap: 12px 16px; }
+      .section { padding: 42px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <div class="brand">ANIKA SOKO</div>
+      <div class="tagline">Find it. Buy it. Grow it.</div>
+      <nav aria-label="Main navigation">
+        <a href="#categories">Marketplace</a>
+        <a href="#marketing">Digital Marketing</a>
+        <a href="#how">How it works</a>
+        <a href="#advertise">Advertise with us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">A Kenyan marketplace and marketing partner</div>
+          <h1>Your marketplace.<br>Your opportunity.</h1>
+          <p>Discover businesses, products, services, jobs, property and local events from across Kenya. If you run a business, Anika Soko can help more people discover what you offer.</p>
+          <div class="button-row">
+            <a class="btn" href="#categories">Explore the marketplace</a>
+            <a class="btn secondary" href="#marketing">Grow your business</a>
+          </div>
+        </div>
+        <aside class="hero-panel">
+          <h2>Have something to promote?</h2>
+          <p>Submit your business or advertisement for review. Every advertisement is checked by the Anika Soko administrator before it is published.</p>
+          <a class="btn" href="#advertise">Submit an advertisement</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>Explore the marketplace</h2>
+          <p>Browse opportunities and discover what local businesses and individuals across Kenya have to offer.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="icon">🛍️</div><h3>Products</h3><p>Discover products offered by local sellers.</p></article>
+          <article class="card"><div class="icon">🧰</div><h3>Services</h3><p>Find skilled professionals and service providers.</p></article>
+          <article class="card"><div class="icon">💼</div><h3>Jobs</h3><p>Explore local work and opportunities.</p></article>
+          <article class="card"><div class="icon">🏠</div><h3>Property</h3><p>Browse property and accommodation listings.</p></article>
+          <article class="card"><div class="icon">📣</div><h3>Business Ads</h3><p>Help customers discover your business.</p></article>
+          <article class="card"><div class="icon">🎉</div><h3>Events</h3><p>Discover events and community activities.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="marketing">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">Anika Soko Digital Marketing</div>
+          <h2>Make your business easier to discover</h2>
+          <p>Practical promotional support for businesses that want to build visibility and reach more customers online.</p>
+        </div>
+        <div class="grid">
+          <article class="card service-card"><div class="icon">📱</div><h3>Social media promotion</h3><p>Plan and prepare content for platforms such as Facebook and Instagram.</p></article>
+          <article class="card service-card"><div class="icon">🎨</div><h3>Promotional designs</h3><p>Create digital posters, promotional graphics and campaign messages.</p></article>
+          <article class="card service-card"><div class="icon">🚀</div><h3>Digital ad campaigns</h3><p>Plan online advertising campaigns around your business goals and budget.</p></article>
+          <article class="card service-card"><div class="icon">📍</div><h3>Business visibility</h3><p>Promote your products and services through relevant Anika Soko listings.</p></article>
+        </div>
+        <div class="button-row">
+          <a class="btn secondary" href="#agency-enquiry">Enquire about marketing services</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>How Anika Soko works</h2>
+          <p>One platform connecting customers, businesses and opportunities.</p>
+        </div>
+        <div class="split">
+          <div class="card">
+            <h3>For customers</h3>
+            <p>Discover products, services, jobs, property and events from businesses and individuals across Kenya. Contact the advertiser directly to ask questions or make enquiries.</p>
+          </div>
+          <div class="card">
+            <h3>For businesses and advertisers</h3>
+            <p>Tell us what you want to promote. Submit your details for review, then we will contact you about publication and any applicable advertising options.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="advertise">
+      <div class="wrap split">
+        <div class="feature-box">
+          <div class="eyebrow" style="color:#ffd98b">Advertise with us</div>
+          <h2>Put your business in front of more people.</h2>
+          <p>Send us your business name, what you offer and your contact details. Our team will review your submission and get back to you.</p>
+          <p><strong>Publication policy:</strong> submitting an advertisement does not publish it automatically. Anika Soko approval is required first.</p>
+        </div>
+        <div class="contact-card">
+          <h3>Advertisement enquiry</h3>
+          <form id="advertForm">
+            <label for="business">Business or advertiser name</label>
+            <input id="business" name="business" required>
+            <label for="category">What are you advertising?</label>
+            <select id="category" name="category" required>
+              <option value="">Choose a category</option>
+              <option>Products</option><option>Services</option><option>Jobs</option>
+              <option>Property</option><option>Business advertisement</option><option>Events</option>
+            </select>
+            <label for="phone">Your phone number</label>
+            <input id="phone" name="phone" type="tel" required>
+            <label for="details">Describe your advertisement</label>
+            <textarea id="details" name="details" required></textarea>
+            <button class="btn" type="submit">Send for review</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="agency-enquiry">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>Let's discuss your marketing goals</h2>
+          <p>Tell us what kind of support your business needs. We will contact you to discuss suitable services and pricing.</p>
+        </div>
+        <div class="contact-card">
+          <form id="agencyForm">
+            <label for="clientName">Your name or business name</label>
+            <input id="clientName" required>
+            <label for="service">Service you are interested in</label>
+            <select id="service" required>
+              <option value="">Choose a service</option>
+              <option>Social media promotion</option>
+              <option>Promotional designs</option>
+              <option>Digital advertising campaigns</option>
+              <option>Business visibility on Anika Soko</option>
+              <option>Not sure yet – I need advice</option>
+            </select>
+            <label for="goal">What would you like help with?</label>
+            <textarea id="goal" required></textarea>
+            <button class="btn" type="submit">Send marketing enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>Our commitment</h2>
+          <p>To connect people, businesses and opportunities across Kenya through one simple marketplace, while helping businesses communicate their value online.</p>
+        </div>
+        <div class="notice"><strong>Administrator review:</strong> all advertisements submitted through this page are sent to Anika Soko for manual review. They are not automatically displayed on the public website.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>ANIKA SOKO</strong><br>
+        Find it. Buy it. Grow it.<br>
+        A marketplace and digital marketing partner for Kenya.
+      </div>
+      <div>
+        Phone: <a href="tel:+254701131390">0701 131 390</a><br>
+        WhatsApp: <a href="https://wa.me/254701131390" target="_blank" rel="noopener">Chat with us</a><br>
+        <span class="small">Serving businesses and customers across Kenya.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const whatsappNumber = "254701131390";
+
+    document.getElementById("advertForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const message = [
+        "ANIKA SOKO - ADVERTISEMENT SUBMISSION",
+        "Business/advertiser: " + document.getElementById("business").value,
+        "Category: " + document.getElementById("category").value,
+        "Phone: " + document.getElementById("phone").value,
+        "Advertisement details: " + document.getElementById("details").value,
+        "",
+        "Please review this submission. I understand it is not published until approved."
+      ].join("\n");
+      window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message), "_blank");
+    });
+
+    document.getElementById("agencyForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const message = [
+        "ANIKA SOKO - DIGITAL MARKETING ENQUIRY",
+        "Name/business: " + document.getElementById("clientName").value,
+        "Interested service: " + document.getElementById("service").value,
+        "Marketing goals: " + document.getElementById("goal").value
+      ].join("\n");
+      window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message), "_blank");
+    });
+  </script>
 </body>
 </html>
+
+    document.getElementById("agencyForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const message = [
+        "ANIKA SOKO - DIGITAL MARKETING ENQUIRY",
+        "Name/business: " + document.getElementById("clientName").value,
+        "Interested service: " + document.getElementById("service").value,
+        "Marketing goals: " + document.getElementById("goal").value
+      ].join("\n");
+      window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message), "_blank");
+    });
+  </script>
+</body>
+  </html>
+  
