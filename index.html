@@ -554,7 +554,7 @@
         "",
         "Please review this submission. I understand it is not published until approved."
       ].join("\n");
-      window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message), "_blank");
+      window.location.href = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
     });
 
     document.getElementById("agencyForm").addEventListener("submit", function (event) {
